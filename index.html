@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f8f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #1b3c2e;
+    }
+    .login-container {
+      background: #fff;
+      padding: 38px 40px 32px 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(39,174,96,0.10);
+      width: 340px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      color: #218c5a;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #218c5a;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      background: #f8fcfa;
+      transition: border 0.18s;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+      border: 1.5px solid #27ae60;
+      outline: none;
+      background: #eafbf2;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #27ae60 70%, #a8e063 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      letter-spacing: 0.5px;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #145a32 70%, #27ae60 100%);
+      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.13);
+    }
+    .signup-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1rem;
+    }
+    .signup-link a {
+      text-decoration: none;
+      color: #3498db;
+      font-weight: 600;
+    }
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm" action="members.html" method="post">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="signup-link">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </div>
+  </div>
+
+  <script>
+  // Enhanced login to check for username/password in localStorage
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    let found = false;
+
+    // Support both old (string) and new (object) user formats
+    for (const user of users) {
+      if (typeof user === 'object') {
+        if (user.username === username && user.password === password) {
+          found = true;
+          break;
+        }
+      } else if (user === username) {
+        // For legacy users without password, allow login with any password
+        found = true;
+        break;
+      }
+    }
+
+    if (!found) {
+      e.preventDefault();
+      alert('Invalid username or password. Please sign up first.');
+    }
+    // else allow form to submit
+  });
+
+  // Autofill username if just registered
+  window.addEventListener('DOMContentLoaded', function() {
+    const last = localStorage.getItem('lastRegistered');
+    if (last) {
+      document.getElementById('username').value = last;
+      localStorage.removeItem('lastRegistered');
+    }
+  });
+</script>
+</body>

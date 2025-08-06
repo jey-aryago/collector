@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f8f4;
+      margin: 0;
+      color: #1b3c2e;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-title {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #218c5a;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 18px;
+      transition: max-height 0.3s;
+    }
+    .nav-link {
+      background: none;
+      box-shadow: none;
+      padding: 0 14px;
+      color: #27ae60;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 6px;
+      position: relative;
+      transition: 
+        background 0.18s, 
+        color 0.18s, 
+        box-shadow 0.18s, 
+        transform 0.18s;
+      overflow: hidden;
+    }
+    .nav-link::after {
+      display: none;
+    }
+    .nav-link:hover, .nav-link:focus, .nav-link.active {
+      background: linear-gradient(90deg, #eafbf2 60%, #d4f5e9 100%);
+      color: #145a32;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.10);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto 0 auto;
+      padding: 0 20px 40px 20px;
+    }
+    .section-title {
+      margin-top: 35px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #27ae60;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .summary-cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      flex: 1;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(39,174,96,0.10);
+      text-align: center;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #218c5a;
+    }
+    .card p {
+      font-size: 20px;
+      font-weight: bold;
+      color: #145a32;
+    }
+    .collection-date {
+      margin-bottom: 20px;
+      font-size: 15px;
+      color: #555;
+    }
+    .controls {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .filters button {
+      padding: 10px 15px;
+      border: none;
+      background: #27ae60;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+    .filters button:hover {
+      background: #145a32;
+    }
+    .collections-list {
+      background: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(39,174,96,0.10);
+      margin-bottom: 30px;
+    }
+    .collection-item {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+    }
+    .collection-item:last-child {
+      border-bottom: none;
+    }
+    .member-name {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+    .status-label {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: white;
+      margin-left: 10px;
+    }
+    .pending { background: orange; }
+    .overdue { background: red; }
+    .paid { background: #27ae60; }
+    .due-details {
+      font-size: 13px;
+      color: #555;
+      margin-left: 20px;
+      margin-top: 2px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #3498db;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: #218c5a;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    @media (max-width: 900px) {
+      .container {
+        padding: 18px 5px 30px 5px;
+      }
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 0;
+        margin-left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+        transition: max-height 0.3s;
+      }
+      .nav-links.open {
+        max-height: 500px;
+        margin-top: 10px;
+        padding-bottom: 10px;
+      }
+      .nav-link {
+        padding: 12px 0;
+        width: 100%;
+        text-align: left;
+        border-radius: 0;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="nav-title">Collections Module</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="members.html">Members</a>
+        <a class="nav-link" href="savings_shares.html">Savings & Shares</a>
+        <a class="nav-link" href="loans.html">Loans</a>
+        <a class="nav-link" href="reports.html">Reports</a>
+        <a class="nav-link" href="index.html">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="summary-cards">
+      <div class="card">
+        <h3>Target</h3>
+        <p>₱50,000</p>
+      </div>
+      <div class="card">
+        <h3>Collected</h3>
+        <p>₱32,000</p>
+      </div>
+      <div class="card">
+        <h3>Pending</h3>
+        <p>₱18,000</p>
+      </div>
+    </div>
+
+    <div class="collection-date">
+      Collection Date: <strong>August 6, 2025</strong>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" onkeyup="searchCollections()" placeholder="Search collections...">
+      <div class="filters">
+        <button onclick="filterCollections('all')">All</button>
+        <button onclick="filterCollections('pending')">Pending</button>
+        <button onclick="filterCollections('overdue')">Overdue</button>
+        <button onclick="filterCollections('paid')">Paid</button>
+      </div>
+    </div>
+
+    <div class="collections-list" id="collectionsList">
+      <div class="collection-item" data-status="pending">
+        <span class="member-name">Juan Dela Cruz
+          <span class="status-label pending">Pending</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱5,000
+        </span>
+      </div>
+      <div class="collection-item" data-status="overdue">
+        <span class="member-name">Maria Santos
+          <span class="status-label overdue">Overdue</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱3,000
+        </span>
+      </div>
+      <div class="collection-item" data-status="paid">
+        <span class="member-name">Pedro Reyes
+          <span class="status-label paid">Paid</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱4,000
+        </span>
+      </div>
+      <div class="collection-item" data-status="pending">
+        <span class="member-name">Liza Manalo
+          <span class="status-label pending">Pending</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱2,500
+        </span>
+      </div>
+      <div class="collection-item" data-status="overdue">
+        <span class="member-name">Mark Tan
+          <span class="status-label overdue">Overdue</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱3,500
+        </span>
+      </div>
+      <div class="collection-item" data-status="paid">
+        <span class="member-name">Ana Cruz
+          <span class="status-label paid">Paid</span>
+        </span>
+        <span class="due-details">
+          Due Amount: ₱2,000
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').onclick = function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    };
+
+    function searchCollections() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const items = document.querySelectorAll(".collection-item");
+      items.forEach(item => {
+        const name = item.querySelector('.member-name').textContent.toLowerCase();
+        item.style.display = name.includes(input) ? "flex" : "none";
+      });
+    }
+
+    function filterCollections(status) {
+      const items = document.querySelectorAll(".collection-item");
+      items.forEach(item => {
+        const itemStatus = item.getAttribute("data-status");
+        if (status === "all" || itemStatus === status) {
+          item.style.display = "flex";
+        } else {
+          item.style.display = "none";
+        }
+      });
+      document.getElementById("searchInput").value = ""; // clear search
+    }
+  </script>
+</body>
+</html

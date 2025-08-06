@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f8f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #1b3c2e;
+    }
+    .signup-container {
+      background: #fff;
+      padding: 38px 40px 32px 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(39,174,96,0.10);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      color: #218c5a;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #218c5a;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      background: #f8fcfa;
+      transition: border 0.18s;
+      font-family: inherit;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border: 1.5px solid #27ae60;
+      outline: none;
+      background: #eafbf2;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #27ae60 70%, #a8e063 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      letter-spacing: 0.5px;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #145a32 70%, #27ae60 100%);
+      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.13);
+    }
+    .login-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1rem;
+    }
+    .login-link a {
+      text-decoration: none;
+      color: #3498db;
+      font-weight: 600;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create Account</h2>
+    <form id="signupForm" action="index.html" method="post" autocomplete="off">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <label for="confirm">Confirm Password:</label>
+      <input type="password" id="confirm" name="confirm" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="index.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+  // Save new user to localStorage on signup
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+
+    if (!username || !email || !password || !confirm) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    if (password !== confirm) {
+      alert('Passwords do not match.');
+      return;
+    }
+
+    // Get users from localStorage or initialize
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    // Check if username already exists
+    if (users.some(u => (typeof u === 'object' ? u.username : u) === username)) {
+      alert('Username already exists.');
+      return;
+    }
+
+    // Store as object for extensibility
+    users.push({ username, email, password });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Optionally, store the username for login autofill
+    localStorage.setItem('lastRegistered', username);
+
+    alert('Registration successful! You can now login.');
+    window.location.href = 'index.html';
+  }); 
+  </script>
+</body>
+</html>

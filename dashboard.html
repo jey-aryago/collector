@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f2f8f4;
+      color: #1b3c2e;
+    }
+
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-title {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #218c5a;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 18px;
+      transition: max-height 0.3s;
+    }
+    .nav-link {
+      background: none;
+      box-shadow: none;
+      padding: 0 14px;
+      color: #27ae60;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 6px;
+      position: relative;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+    .nav-link::after {
+      display: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: linear-gradient(90deg, #eafbf2 60%, #d4f5e9 100%);
+      color: #145a32;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.10);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .logout-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 18px;
+    }
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: #218c5a;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto 0 auto;
+      padding: 0 20px 40px 20px;
+    }
+    .section-title {
+      margin-top: 35px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #27ae60;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .overview {
+      display: flex;
+      gap: 24px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .overview-card {
+      flex: 1;
+      background: linear-gradient(135deg, #eafbf2 60%, #d4f5e9 100%);
+      padding: 32px 20px 22px 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(39, 174, 96, 0.07);
+      text-align: center;
+      transition: box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+    }
+    .overview-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.13rem;
+      color: #27ae60;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .overview-card p {
+      font-size: 2.2rem;
+      color: #145a32;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    .quick-actions {
+      margin-top: 45px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .quick-actions button {
+      flex: 1;
+      min-width: 180px;
+      padding: 18px;
+      border: none;
+      background: linear-gradient(90deg, #27ae60 70%, #a8e063 100%);
+      color: white;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      letter-spacing: 0.5px;
+    }
+    .quick-actions button:hover {
+      background: linear-gradient(90deg, #145a32 70%, #27ae60 100%);
+      box-shadow: 0 4px 16px rgba(39, 174, 96, 0.13);
+    }
+    @media (max-width: 900px) {
+      .overview, .quick-actions {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .container {
+        padding: 18px 5px 30px 5px;
+      }
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 0;
+        margin-left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+        transition: max-height 0.3s;
+      }
+      .nav-links.open {
+        max-height: 500px;
+        margin-top: 10px;
+        padding-bottom: 10px;
+      }
+      .nav-link {
+        padding: 12px 0;
+        width: 100%;
+        text-align: left;
+        border-radius: 0;
+      }
+      .nav-toggle {
+        display: block;
+      }
+      .logout-btn {
+        margin: 18px 0 0 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <span class="nav-title">Dashboard</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="members.html">Members</a>
+      <a class="nav-link" href="savings_shares.html">Savings & Shares</a>
+      <a class="nav-link" href="loans.html">Loans</a>
+      <a class="nav-link" href="collections.html">Collection</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+    <div class="section-title">Today's Overview</div>
+    <div class="overview">
+      <div class="overview-card">
+        <h3>Total Members Today</h3>
+        <p id="membersToday">0</p>
+      </div>
+      <div class="overview-card">
+        <h3>Collections Today</h3>
+        <p>₱45,000</p>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-actions">
+      <button onclick="location.href='record_payment.html'">Record Payment</button>
+      <button onclick="location.href='add_member.html'">Add New Member</button>
+      <button onclick="location.href='generate_report.html'">Generate Report</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').onclick = function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    };
+
+    // Set total members today from localStorage
+    window.addEventListener('DOMContentLoaded', function() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      document.getElementById('membersToday').textContent = users.length;
+    });
+
+    // Logout button clears localStorage and redirects to login
+    document.getElementById('logoutBtn').onclick = function() {
+      localStorage.removeItem('loggedIn');
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>

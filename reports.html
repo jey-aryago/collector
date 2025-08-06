@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f8f4;
+      margin: 0;
+      color: #1b3c2e;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-title {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #218c5a;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 18px;
+      transition: max-height 0.3s;
+    }
+    .nav-link {
+      background: none;
+      box-shadow: none;
+      padding: 0 14px;
+      color: #27ae60;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 6px;
+      position: relative;
+      transition: 
+        background 0.18s, 
+        color 0.18s, 
+        box-shadow 0.18s, 
+        transform 0.18s;
+      overflow: hidden;
+    }
+    .nav-link::after {
+      display: none;
+    }
+    .nav-link:hover, .nav-link:focus, .nav-link.active {
+      background: linear-gradient(90deg, #eafbf2 60%, #d4f5e9 100%);
+      color: #145a32;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.10);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto 0 auto;
+      padding: 0 20px 40px 20px;
+    }
+    .section-title {
+      margin-top: 35px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #27ae60;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: #218c5a;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    @media (max-width: 900px) {
+      .container {
+        padding: 18px 5px 30px 5px;
+      }
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 0;
+        margin-left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+        transition: max-height 0.3s;
+      }
+      .nav-links.open {
+        max-height: 500px;
+        margin-top: 10px;
+        padding-bottom: 10px;
+      }
+      .nav-link {
+        padding: 12px 0;
+        width: 100%;
+        text-align: left;
+        border-radius: 0;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="nav-title">Reports Module</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="members.html">Members</a>
+        <a class="nav-link" href="savings_shares.html">Savings & Shares</a>
+        <a class="nav-link" href="loans.html">Loans</a>
+        <a class="nav-link" href="collections.html">Collection</a>
+        <a class="nav-link" href="index.html">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="section-title">Reports</div>
+    <p>This page generates financial and activity reports.</p>
+  </div>
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').onclick = function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f8f4;
+      margin: 0;
+      color: #1b3c2e;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-title {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #218c5a;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      margin-left: 18px;
+      transition: max-height 0.3s;
+    }
+    .nav-link {
+      background: none;
+      box-shadow: none;
+      padding: 0 14px;
+      color: #27ae60;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-radius: 6px;
+      position: relative;
+      transition: 
+        background 0.18s, 
+        color 0.18s, 
+        box-shadow 0.18s, 
+        transform 0.18s;
+      overflow: hidden;
+    }
+    .nav-link::after {
+      display: none;
+    }
+    .nav-link:hover, .nav-link:focus, .nav-link.active {
+      background: linear-gradient(90deg, #eafbf2 60%, #d4f5e9 100%);
+      color: #145a32;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(39, 174, 96, 0.10);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .logout-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.18s, box-shadow 0.18s;
+      margin-left: 18px;
+    }
+    .logout-btn:hover, .logout-btn:focus {
+      background: #c0392b;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 2px 8px rgba(231, 76, 60, 0.13);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: #218c5a;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto 0 auto;
+      padding: 0 20px 40px 20px;
+    }
+    .section-title {
+      margin-top: 35px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #27ae60;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .controls {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .filters button {
+      padding: 10px 15px;
+      border: none;
+      background: #27ae60;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+    .filters button:hover {
+      background: #145a32;
+    }
+    .member-list {
+      background: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(39,174,96,0.10);
+      margin-top: 18px;
+    }
+    .member-item {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .member-item:last-child {
+      border-bottom: none;
+    }
+    .status {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: white;
+      margin-left: 10px;
+    }
+    .active { background: #27ae60; }
+    .suspended { background: orange; }
+    .resigned { background: #e74c3c; }
+    .details {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-left: 28px;
+      margin-top: 2px;
+    }
+    @media (max-width: 900px) {
+      .container {
+        padding: 18px 5px 30px 5px;
+      }
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 0;
+        margin-left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(39, 174, 96, 0.07);
+        transition: max-height 0.3s;
+      }
+      .nav-links.open {
+        max-height: 500px;
+        margin-top: 10px;
+        padding-bottom: 10px;
+      }
+      .nav-link {
+        padding: 12px 0;
+        width: 100%;
+        text-align: left;
+        border-radius: 0;
+      }
+      .nav-toggle {
+        display: block;
+      }
+      .logout-btn {
+        margin: 18px 0 0 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="nav-title">Members Module</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="savings_shares.html">Savings & Shares</a>
+        <a class="nav-link" href="loans.html">Loans</a>
+        <a class="nav-link" href="collections.html">Collection</a>
+        <a class="nav-link" href="reports.html">Reports</a>
+        <a class="nav-link" href="index.html">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="section-title">Members List</div>
+    <div class="controls">
+      <input type="text" id="searchInput" onkeyup="searchMembers()" placeholder="Search member name...">
+      <div class="filters">
+        <button onclick="filterMembers('all')">All</button>
+        <button onclick="filterMembers('active')">Active</button>
+        <button onclick="filterMembers('suspended')">Suspended</button>
+        <button onclick="filterMembers('resigned')">Resigned</button>
+      </div>
+    </div>
+
+    <div class="member-list" id="memberList">
+      <div class="member-item" data-status="active">
+        Juan Dela Cruz 
+        <span class="status active">Active</span>
+        <span class="details">Savings: ₱10,000 | Loans: ₱5,000</span>
+      </div>
+      <div class="member-item" data-status="suspended">
+        Maria Santos 
+        <span class="status suspended">Suspended</span>
+        <span class="details">Savings: ₱8,500 | Loans: ₱2,000</span>
+      </div>
+      <div class="member-item" data-status="active">
+        Pedro Reyes 
+        <span class="status active">Active</span>
+        <span class="details">Savings: ₱12,000 | Loans: ₱0</span>
+      </div>
+      <div class="member-item" data-status="resigned">
+        Liza Manalo 
+        <span class="status resigned">Resigned</span>
+        <span class="details">Savings: ₱7,200 | Loans: ₱1,500</span>
+      </div>
+      <div class="member-item" data-status="suspended">
+        Mark Tan 
+        <span class="status suspended">Suspended</span>
+        <span class="details">Savings: ₱9,000 | Loans: ₱3,000</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').onclick = function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    };
+
+    // Logout button clears localStorage and redirects to login
+    document.getElementById('logoutBtn').onclick = function() {
+      localStorage.removeItem('loggedIn');
+      window.location.href = 'index.html';
+    };
+
+    function searchMembers() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const members = document.querySelectorAll(".member-item");
+      members.forEach(member => {
+        const name = member.textContent.toLowerCase();
+        member.style.display = name.includes(input) ? "block" : "none";
+      });
+    }
+
+    function filterMembers(status) {
+      const members = document.querySelectorAll(".member-item");
+      members.forEach(member => {
+        const memberStatus = member.getAttribute("data-status");
+        if (status === "all" || memberStatus === status) {
+          member.style.display = "block";
+        } else {
+          member.style.display = "none";
+          }
+      });
+      document.getElementById("searchInput").value = "";
+    }
+  </script>
+</body>
+</html>
